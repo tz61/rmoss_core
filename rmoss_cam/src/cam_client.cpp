@@ -18,7 +18,12 @@
 #include <memory>
 
 #include "rmoss_interfaces/srv/get_camera_info.hpp"
-#include "cv_bridge/cv_bridge.h"
+#include <rclcpp/version.h>
+#if RCLCPP_VERSION_MAJOR >= 28
+#include <cv_bridge/cv_bridge.hpp>
+#else
+#include <cv_bridge/cv_bridge.h>
+#endif
 
 using namespace std::chrono_literals;
 

@@ -20,7 +20,12 @@
 #include <chrono>
 #include <utility>
 
-#include "cv_bridge/cv_bridge.h"
+#include <rclcpp/version.h>
+#if RCLCPP_VERSION_MAJOR >= 28
+#include <cv_bridge/cv_bridge.hpp>
+#else
+#include <cv_bridge/cv_bridge.h>
+#endif
 #include "sensor_msgs/msg/image.hpp"
 
 using namespace std::chrono_literals;
